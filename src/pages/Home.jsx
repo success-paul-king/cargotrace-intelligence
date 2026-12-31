@@ -1,9 +1,12 @@
+import RiskDemo from "../RiskDemo.jsx";
+import { useEffect, useState } from "react";
+import { Monitor, AudienceStrip, Trace } from "../Motion.jsx";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  ArrowUpRight,
+
   ShieldCheck,
-  Activity,
+
   Route,
   TrendingUp,
   AlertTriangle,
@@ -15,117 +18,23 @@ export default function Home() {
     <main>
       <section className="hero wrap">
         <div>
-          <p className="eyebrow">LOGISTICS INTELLIGENCE, REIMAGINED</p>
-          <h1>
-            Every shipment has a story.
-            <br />
-            <span>See what’s next.</span>
-          </h1>
-          <p className="lead">
-            Turn fragmented supply-chain data into clear decisions. Anticipate
-            disruptions, understand risk, and move every shipment forward with
-            confidence.
-          </p>
+          <p className="eyebrow">B2B logistics intelligence</p>
+          <Headline/>
+          <p className="lead">Logisentra helps freight forwarders and logistics teams review shipment delays. Try our AI demo to see how similar shipments can help your team decide what to review first.</p>
           <div className="actions">
-            <Link className="btn" to="/login">
-              Explore the platform <ArrowRight size={16} />
-            </Link>
-            <Link className="textlink" to="/product">
-              Discover the platform <ArrowUpRight size={16} />
-            </Link>
+            <Link className="btn" to="/contact">Get a quote <ArrowRight/></Link>
+            <Link className="btn ghost" to="/product">See the platform</Link>
           </div>
-          <div className="trust">
-            <span>
-              <ShieldCheck /> Risk-aware visibility
-            </span>
-            <span>
-              <Activity /> Decision-ready insights
-            </span>
+          <div className="capabilities">
+            <div>Track<small>Shipment status</small></div>
+            <div>Predict<small>Arrival times</small></div>
+            <div>Resolve<small>Route exceptions</small></div>
           </div>
         </div>
-        <div className="visual">
-          <div className="visual-top">
-            <span>● NETWORK OVERVIEW</span>
-            <span>GLOBAL VIEW</span>
-          </div>
-          <svg viewBox="0 0 600 300">
-            <defs>
-              <pattern
-                id="dots"
-                width="14"
-                height="14"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="2" cy="2" r="1" fill="#27435d" />
-              </pattern>
-            </defs>
-            <rect width="600" height="300" fill="url(#dots)" />
-            <g fill="#10283a" stroke="#23485d">
-              <path d="M45 70 95 40 150 48 180 80 150 110 130 155 95 150 70 120Z" />
-              <path d="M160 175 205 190 215 230 190 280 170 245Z" />
-              <path d="M270 70 310 55 340 75 325 110 290 105Z" />
-              <path d="M310 130 350 120 380 150 365 205 340 245 315 200Z" />
-              <path d="M365 65 420 40 480 55 540 80 565 115 520 135 485 120 450 145 410 110Z" />
-            </g>
-            <g
-              stroke="#22d3ee"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              fill="none"
-            >
-              <path d="M100 90Q220 10 300 80T450 90Q500 140 530 205" />
-              <path d="M300 80Q270 150 330 175T530 205" />
-            </g>
-            <g fill="#67e8f9" stroke="#07111d" strokeWidth="4">
-              <circle cx="100" cy="90" r="6" />
-              <circle cx="300" cy="80" r="6" />
-              <circle cx="450" cy="90" r="6" />
-              <circle cx="530" cy="205" r="6" />
-              <circle cx="330" cy="175" r="6" />
-            </g>
-            <g fill="#d7f8ff" fontSize="10">
-              <text x="75" y="75">
-                LOS ANGELES
-              </text>
-              <text x="270" y="64">
-                ROTTERDAM
-              </text>
-              <text x="425" y="75">
-                SHANGHAI
-              </text>
-              <text x="500" y="225">
-                SINGAPORE
-              </text>
-              <text x="310" y="198">
-                LAGOS
-              </text>
-            </g>
-          </svg>
-          <div className="visual-stats">
-            <div>
-              <small>Shipments monitored</small>
-              <b>2,481</b>
-            </div>
-            <div>
-              <small>On-time forecast</small>
-              <b>96.8%</b>
-            </div>
-            <div>
-              <small>Risk signals</small>
-              <b className="cyan">18</b>
-            </div>
-          </div>
-        </div>
+        <Monitor/>
       </section>
-      <section className="proof">
-        <div className="wrap proofline">
-          <span>BUILT FOR COMPLEX SUPPLY CHAINS</span>
-          <b>Freight forwarders</b>
-          <b>Logistics teams</b>
-          <b>Supply chain leaders</b>
-          <b>Operations analysts</b>
-        </div>
-      </section>
+      <AudienceStrip/>
+      <RiskDemo/>
       <section className="wrap section">
         <div className="sectionhead">
           <div>
@@ -140,6 +49,7 @@ export default function Home() {
         </div>
         <div className="cards">
           <article>
+            <Trace type={0}/>
             <div className="icon cyan">
               <ShieldCheck />
             </div>
@@ -154,6 +64,7 @@ export default function Home() {
             </Link>
           </article>
           <article>
+            <Trace type={1}/>
             <div className="icon blue">
               <Route />
             </div>
@@ -168,6 +79,7 @@ export default function Home() {
             </Link>
           </article>
           <article>
+            <Trace type={2}/>
             <div className="icon violet">
               <TrendingUp />
             </div>
@@ -252,4 +164,46 @@ export default function Home() {
       </section>
     </main>
   );
+}
+
+const endings = ["one clear view.", "tracked in transit.", "from port to door."];
+
+function Headline() {
+  const [text, setText] = useState(endings[0]);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    function start() {
+      clearTimeout(timer);
+      setText(endings[0]);
+      if (media.matches) return;
+      let index = 0;
+      let count = endings[0].length;
+      let deleting = true;
+      function tick() {
+        count += deleting ? -1 : 1;
+        setText(endings[index].slice(0, count));
+        if (!count) {
+          index = (index + 1) % endings.length;
+          deleting = false;
+        } else if (count === endings[index].length) {
+          deleting = true;
+          timer = setTimeout(tick, 3800);
+          return;
+        }
+        timer = setTimeout(tick, deleting ? 28 : 58);
+      }
+      timer = setTimeout(tick, 3800);
+    }
+    start();
+    media.addEventListener("change", start);
+    return () => {
+      clearTimeout(timer);
+      media.removeEventListener("change", start);
+    };
+  }, []);
+  return <h1 aria-label="Every shipment, one clear view.">
+    Every <span>shipment,</span><br/>
+    <span className="typed-ending" aria-hidden="true">{text}</span>
+  </h1>;
 }

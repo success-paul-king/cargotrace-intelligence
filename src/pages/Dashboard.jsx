@@ -83,9 +83,9 @@ export default function Dashboard() {
     <main className="wrap dashboard">
       <div className="dashhead">
         <div>
-          <p className="eyebrow">OPERATIONS / OVERVIEW</p>
-          <h1>Good afternoon.</h1>
-          <p className="muted">Here’s a snapshot of your shipment network.</p>
+          <p className="eyebrow">PRODUCT DEMO</p>
+          <h1>Shipment workspace</h1>
+          <p className="muted">Filter by risk, inspect a shipment or export your current view.</p>
         </div>
         <button
           className="iconbutton"

@@ -1,3 +1,17 @@
+import { useState } from 'react';
+import { RotateCcw } from 'lucide-react';
+
+export function NetworkPaths() {
+  return <svg className="signal-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {['M21 22 L50 49','M81 23 L50 49','M21 81 L50 49'].map((d,i) =>
+      <g key={d} style={{'--lag':(i*.86+.45)+'s'}}>
+        <path d={d} stroke="#8266a7" strokeDasharray="3 4" vectorEffect="non-scaling-stroke"/>
+        <path className="packet" d={d} pathLength="100" stroke={i===1?'#ffb28f':'#c3a6ff'} strokeWidth=".85" strokeLinecap="round"/>
+      </g>)}
+  </svg>
+}
+
+
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, ArrowUpRight, Activity, Boxes, ChartNoAxesCombined, Check,
@@ -27,6 +41,7 @@ const flow = [
 ];
 
 export default function About() {
+  const [replay, setReplay] = useState(0);
   return (
     <main className="wrap page aboutpage">
       <section className="abouthero about-hero-detailed">
@@ -38,12 +53,14 @@ export default function About() {
             <Link className="btn" to="/product">Explore the platform <ArrowRight /></Link>
             <Link className="textlink" to="/contact">Talk to our team <ArrowUpRight /></Link>
           </div>
+          <p>Founded in 2025 · United States</p>
+          <a className="profile-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="Temporary link to LinkedIn homepage">Company LinkedIn <ArrowUpRight size={16}/></a>
           <div className="about-proof"><span><Check /> Shipment visibility</span><span><Check /> Risk-aware operations</span><span><Check /> Decision-ready context</span></div>
         </div>
         <div className="about-visual" aria-label="Illustration of connected shipment intelligence">
-          <div className="about-visual-head"><span><i /> OPERATIONS INTELLIGENCE</span><span>END-TO-END VIEW</span></div>
-          <div className="about-network">
-            <div className="network-line line-one" /><div className="network-line line-two" />
+          <div className="about-visual-head"><span><i /> OPERATIONS INTELLIGENCE</span><button className="about-replay" aria-label="Replay shipment animation" onClick={() => setReplay(n => n + 1)}><RotateCcw size={13}/> REPLAY</button></div>
+          <div key={replay} className="about-network">
+            <NetworkPaths />
             <div className="network-node node-a"><span><MapPinned /></span><b>Shipment</b><small>Movement data</small></div>
             <div className="network-node node-b"><span><Activity /></span><b>Risk signals</b><small>Exceptions</small></div>
             <div className="network-node node-c"><span><Database /></span><b>Context</b><small>Operational detail</small></div>
@@ -103,6 +120,7 @@ export default function About() {
       <div className="about-founder-content">
         <p className="eyebrow">FOUNDER</p>
         <h3>Vincent Chiamaka Laughter</h3>
+        <a className="profile-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="Temporary link to LinkedIn homepage">Founder LinkedIn <ArrowUpRight size={16}/></a>
 
         <p>
           Leads the vision behind Logisentra Intelligence, focused on

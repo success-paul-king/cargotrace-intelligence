@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { Routes, Route, Link, NavLink } from "react-router-dom";
+import brandIcon from '../favicon.svg?no-inline';
+import { useEffect, useState } from "react";
+import { useLocation, Routes, Route, Link, NavLink } from "react-router-dom";
 import {
-  Route as RouteIcon,
   Menu,
   X,
   ArrowRight,
@@ -29,28 +29,22 @@ import Contact from "./pages/Contact.jsx";
 import Legal from "./pages/Legal.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 const nav = [
-  ["Home", "/"],
   ["Product", "/product"],
   ["Technology", "/technology"],
   ["Pricing", "/pricing"],
-  ["Blog", "/blog"],
   ["About", "/about"],
-  ["Careers", "/careers"],
 ];
 function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="header">
-      <Link className="brand" to="/">
-        <span className="logo">
-          <RouteIcon />
-        </span>
+      <Link className="brand" to="/" onClick={() => { setOpen(false); window.scrollTo(0, 0); }}>
+        <img className="logo" src={brandIcon} alt="" />
         <span>
           Logisentra <b>Intelligence</b>
-          <small>SEE THE WHOLE JOURNEY</small>
         </span>
       </Link>
-      <button className="mobile" onClick={() => setOpen(!open)}>
+      <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? <X /> : <Menu />}
       </button>
       <nav className={open ? "nav open" : "nav"}>
@@ -62,8 +56,8 @@ function Header() {
         <Link to="/login" onClick={() => setOpen(false)}>
           Log in
         </Link>
-        <Link className="btn small" to="/login">
-          Get started <ArrowUpRight size={15} />
+        <Link className="btn small" onClick={() => setOpen(false)} to="/contact">
+          Get a quote <ArrowUpRight size={15} />
         </Link>
       </nav>
     </header>
@@ -74,12 +68,9 @@ function Footer() {
     <footer>
       <div className="footerline">
         <Link className="brand" to="/">
-          <span className="logo">
-            <RouteIcon />
-          </span>
+          <img className="logo" src={brandIcon} alt="" />
           <span>
             Logisentra <b>Intelligence</b>
-            <small>SEE THE WHOLE JOURNEY</small>
           </span>
         </Link>
         <span>Clarity for every mile.</span>
@@ -87,6 +78,10 @@ function Footer() {
       <div className="footerline bottom">
         <span>© 2026 Logisentra Intelligence</span>
         <span>
+          <Link to="/signup">Sign up</Link>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="Temporary link to LinkedIn homepage">Company LinkedIn</a>
+          <Link to="/blog">Blog</Link>
+          <Link to="/careers">Careers</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/legal">Privacy & Terms</Link>
         </span>
@@ -104,6 +99,20 @@ function Shell({ children }) {
   );
 }
 export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("arrived");
+        observer.unobserve(entry.target);
+      }
+    }, {threshold: 0.12});
+    document.querySelectorAll("main .cards article, main .module, main .signal, main .pipeline article, main .sectionhead, main .cta, .aboutpage :is(.about-copy, .about-visual, .about-definition, .about-capability, .about-process-intro, .about-flow article, .about-principle-list article, .about-founder-card, .about-leadership-heading, .about-honesty)").forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
   return (
     <Routes>
       <Route
@@ -162,8 +171,8 @@ export default function App() {
           </Shell>
         }
       />
-      <Route
-        path="/login"
+      <Route path="/signup" element={<Shell><Login key="signup" mode="signup" /></Shell>} />
+      <Route path="/login"
         element={
           <Shell>
             <Login />

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Route, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
-export default function Login() {
-  const [mode, setMode] = useState("login"),
+export default function Login({ mode = "login" }) {
+  const
     [show, setShow] = useState(false),
     [done, setDone] = useState(false),
     [email, setEmail] = useState(""),
@@ -65,7 +65,7 @@ export default function Login() {
             <p className="muted">
               {mode === "login"
                 ? "Access your logistics workspace and operational overview."
-                : "Start building a clearer picture of your supply chain."}
+                : "Demo only. Use sample details. No account will be created."}
             </p>
             <form
               onSubmit={(e) => {
@@ -134,7 +134,7 @@ export default function Login() {
                 ? "New to Logisentra?"
                 : "Already have an account?"}{" "}
               <button
-                onClick={() => setMode(mode === "login" ? "signup" : "login")}
+                onClick={() => go(mode === "login" ? "/signup" : "/login")}
               >
                 {mode === "login" ? "Get started" : "Sign in"}
               </button>
